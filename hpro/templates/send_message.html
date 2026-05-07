@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Send Message</title>
+</head>
+<body>
+
+<h2>Send Message to User</h2>
+
+<form method="POST">
+    <label>Select User:</label>
+    <select name="user_name">
+        {% for user in users %}
+            <option value="{{ user[0] }}">{{ user[0] }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <textarea name="message" placeholder="Enter message" required></textarea>
+
+    <br><br>
+
+    <button type="submit">Send</button>
+</form>
+
+<a href="/history"> Back</a>
+
+</body>
+</html>

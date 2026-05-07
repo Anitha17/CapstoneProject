@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>AI Disease Prediction System</h1>
+<p>
+    This intelligent system predicts potential diseases and provides 
+    personalized health recommendations using advanced machine learning techniques. 
+    By analyzing user-provided health data such as symptoms, medical history, and lifestyle factors, 
+    the system helps in early detection and preventive care.
+</p>
+
+
+
+<h3>Disease Awareness</h3>
+<ul>
+    <li>
+        <b>Diabetes:</b> A chronic condition where the body cannot properly regulate blood sugar levels. 
+        It may lead to complications like nerve damage, kidney failure, and vision problems if not managed properly.
+    </li>
+    <li>
+        <b>Heart Disease:</b> A group of disorders affecting the heart and blood vessels, including coronary artery disease, 
+        heart attack, and hypertension. Risk factors include high cholesterol, smoking, obesity, and lack of exercise.
+    </li>
+    <li>
+        <b>Liver Disease:</b> Includes conditions such as fatty liver, hepatitis, and cirrhosis. 
+        It affects the liver’s ability to detoxify the body and process nutrients. Causes include alcohol consumption, infections, and poor diet.
+    </li>
+</ul>
+
+
+<h3>Common Symptoms</h3>
+<ul>
+    <li><b>Diabetes:</b> Frequent urination, excessive thirst, fatigue, blurred vision</li>
+    <li><b>Heart Disease:</b> Chest pain, shortness of breath, irregular heartbeat</li>
+    <li><b>Liver Disease:</b> Yellowing of skin (jaundice), abdominal pain, swelling, nausea</li>
+</ul>
+
+
+   
+
+    
+    <h2>Login</h2>
+
+   <form method="POST" action="/login">
+    <input type="text" name="username" placeholder="Enter Username" required>
+    <input type="password" name="password" placeholder="Enter Password">
+    <button type="submit">Login</button>
+</form>
+
+
+    <p id="msg" style="color:red;"></p>
+
+</div>
+
+<script>
+function login(){
+    fetch('/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+
+            localStorage.setItem("username", data.username);
+            localStorage.setItem("role", data.role);
+
+        
+            if(data.role === "doctor"){
+                window.location.href = "/doctor_dashboard";
+            } else {
+                window.location.href = "/user_dashboard";
+            }
+
+        } else {
+            document.getElementById("msg").innerText = "Invalid username or password!";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

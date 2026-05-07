@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <h2>Chat with {{ user }}</h2>
+
+    <div class="chat-box">
+
+        {% for msg in messages %}
+
+            
+            {% if msg[2] == "doctor1" %}
+                <div class="chat-message user">
+                    <div class="bubble">
+                        {{ msg[0] }}
+                        <span class="time">{{ msg[1] }}</span>
+                    </div>
+                </div>
+
+        
+            {% else %}
+                <div class="chat-message doctor">
+                    <div class="bubble">
+                        {{ msg[0] }}
+                        <span class="time">{{ msg[1] }}</span>
+                    </div>
+                </div>
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    <form method="POST" action="/reply/{{ user }}">
+    <input type="text" name="message" placeholder="Type reply..." required>
+    <button type="submit">Send</button>
+</form>
+
+
+    <br>
+    <a href="/doctor"> Back</a>
+
+</div>
+
+</body>
+</html>

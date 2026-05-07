@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Diabetes Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1> Diabetes Prediction</h1>
+
+<form method="POST">
+
+<h3> Required Information</h3>
+
+<input name="glucose" placeholder="Glucose Level (Required)" required>
+
+<input name="bmi" placeholder="BMI (Required)" required>
+
+<input name="age" placeholder="Age (Required)" required>
+
+
+<h3> Optional Information</h3>
+
+<input name="preg" placeholder="Pregnancies (Optional)">
+
+<input name="bp" placeholder="Blood Pressure (Optional)">
+
+<input name="skin" placeholder="Skin Thickness (Optional)">
+
+<input name="insulin" placeholder="Insulin Level (Optional)">
+
+<input name="dpf" placeholder="Diabetes Pedigree Function (Optional)">
+
+
+<button type="submit"> Predict</button>
+
+</form>
+
+<a href="/"> Back</a>
+
+</div>
+
+</body>
+</html>

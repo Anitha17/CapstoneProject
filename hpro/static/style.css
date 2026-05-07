@@ -1,0 +1,396 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #e0f7fa, #f4f9ff);
+    color:#333;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    padding:20px;
+    color:#0a3d62;
+    font-weight:600;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* MENU BUTTONS */
+.menu{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.menu a{
+    width:300px;
+    padding:15px;
+    margin:10px;
+    text-align:center;
+    background:linear-gradient(45deg,#1abc9c,#3498db);
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    transform:scale(1.05);
+    background:linear-gradient(45deg,#16a085,#2980b9);
+}
+
+/* FORM */
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+form input, form select{
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    transition:0.3s;
+}
+
+form input:focus{
+    border-color:#3498db;
+    box-shadow:0 0 5px rgba(52,152,219,0.5);
+}
+
+/* BUTTON */
+button{
+    padding:12px;
+    margin-top:15px;
+    background:linear-gradient(45deg,#2ecc71,#27ae60);
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:linear-gradient(45deg,#27ae60,#1e8449);
+}
+
+/* RESULT CARD */
+.result-card{
+    text-align:center;
+    padding:20px;
+    border-radius:15px;
+    background:#f8f9fa;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.result-card h2{
+    margin-bottom:10px;
+}
+
+.result-card .positive{
+    color:#e74c3c;
+    font-weight:bold;
+}
+
+.result-card .negative{
+    color:#2ecc71;
+    font-weight:bold;
+}
+
+/* RECOMMENDATION LIST */
+ul{
+    margin-top:15px;
+    text-align:left;
+}
+
+ul li{
+    padding:8px;
+    background:#ecf0f1;
+    margin:5px 0;
+    border-radius:8px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th, table td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+table th{
+    background:#3498db;
+    color:white;
+}
+
+/* BACK BUTTON */
+a{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    color:#3498db;
+    font-weight:500;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+/* ===== HISTORY PAGE ENHANCEMENT ===== */
+
+/* Table container spacing */
+.container h2 {
+    text-align: center;
+    color: #0a3d62;
+    margin-bottom: 20px;
+}
+
+/* Table upgrade */
+table {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* Header */
+table th {
+    background: linear-gradient(45deg, #1abc9c, #3498db);
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Row hover */
+table tr:hover {
+    background: #f1faff;
+    transition: 0.3s;
+}
+
+/* Alternate rows */
+table tr:nth-child(even) {
+    background: #f9fcff;
+}
+
+/* Smooth animation */
+table tr {
+    transition: 0.2s ease-in-out;
+}
+
+/* Probability styling */
+td:nth-child(4) {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Risk styling */
+td:nth-child(5) {
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+/* Risk colors */
+.risk-high {
+    color: red;
+    font-weight: bold;
+}
+
+.risk-medium {
+    color: orange;
+    font-weight: bold;
+}
+
+.risk-low {
+    color: green;
+    font-weight: bold;
+}
+
+/* Back button improvement */
+.back-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 20px;
+    background: linear-gradient(45deg,#3498db,#1abc9c);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg,#2980b9,#16a085);
+}
+
+/* ===== MESSAGES PAGE ===== */
+
+.messages-container {
+    width: 60%;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.messages-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Message Box */
+.message-box {
+    background: #f5f7fa;
+    border-left: 5px solid #4CAF50;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.message-box:hover {
+    transform: scale(1.02);
+    background: #eef6ff;
+}
+
+/* Message Text */
+.message-text {
+    font-size: 16px;
+    color: #222;
+}
+
+/* Date */
+.message-date {
+    font-size: 12px;
+    color: #777;
+    margin-top: 8px;
+    display: block;
+}
+
+/* Back Button */
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 15px;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #555;
+}
+
+.chat-container {
+    width: 60%;
+    margin: auto;
+    font-family: Arial;
+}
+
+.chat-box {
+    height: 400px;
+    overflow-y: scroll;
+    border: 1px solid #ccc;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+/* MESSAGE ROW */
+.chat-message {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+/* LEFT (DOCTOR) */
+.chat-message.doctor {
+    justify-content: flex-start;
+}
+
+/* RIGHT (USER) */
+.chat-message.user {
+    justify-content: flex-end;
+}
+
+/* BUBBLE */
+.bubble {
+    max-width: 60%;
+    padding: 10px;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* DOCTOR STYLE */
+.chat-message.doctor .bubble {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+}
+
+/* USER STYLE */
+.chat-message.user .bubble {
+    background-color: #dcf8c6;
+}
+
+/* TIME */
+.time {
+    display: block;
+    font-size: 10px;
+    color: gray;
+    margin-top: 5px;
+}
+
+/* INPUT AREA */
+.chat-input {
+    display: flex;
+    margin-top: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+}
+
+.chat-input button {
+    padding: 10px;
+}
+.user-card {
+    padding: 10px;
+    margin: 10px;
+    background: #f1f1f1;
+    border-radius: 5px;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0; 
+}

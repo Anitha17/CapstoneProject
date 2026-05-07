@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Select Patient to Chat</h2>
+    {% for user in users %}
+        <div class="user-box">
+            <span>{{ user[0] }}</span>
+            <a href="/doctor_chat/{{ user[0] }}" class="chat-btn">Open Chat</a>
+        </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

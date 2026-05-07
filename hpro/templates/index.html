@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Multi Disease System</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="container">
+
+<h1>AI Healthcare System</h1>
+
+<div class="menu">
+<a href="/heart">Heart Prediction</a>
+<a href="/diabetes">Diabetes Prediction</a>
+<a href="/liver">Liver Prediction</a>
+
+
+{% if session.get("role") == "doctor" %}
+<a href="/history">Prediction History</a>
+{% endif %}
+<a href="/messages">Doctor Messages</a>
+
+<a href="/logout" class="back-btn">Logout</a>
+</div>
+
+</div>
+
+</body>
+</html>

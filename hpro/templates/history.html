@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Prediction History (Doctor Panel)</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Disease</th>
+            <th>Prediction</th>
+            <th>Probability (%)</th>
+            <th>Risk</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+
+            <td class="{{ 'positive' if row[3]=='Positive' else 'negative' }}">
+                {{ row[3] }}
+            </td>
+
+            <td>{{ (row[4]*100) | round(2) }}</td>
+
+            <td class="
+                {% if row[5] == 'High' %}risk-high
+                {% elif row[5] == 'Medium' %}risk-medium
+                {% else %}risk-low
+                {% endif %}
+            ">
+                {{ row[5] }}
+            </td>
+
+            <td>{{ row[6] }}</td>
+
+            
+            <td>
+                <form action="/send_message" method="POST">
+                    <input type="hidden" name="user" value="{{ row[1] }}">
+                    <input type="text" name="message" placeholder="Message..." required>
+                    <button type="submit">Send</button>
+                </form>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/doctor" style="float:right;">Open Chat</a>
+
+    <a href="/" class="back-btn">Back</a>
+    <a href="/logout" class="back-btn">Logout</a>
+
+</div>
+
+</body>
+</html>
